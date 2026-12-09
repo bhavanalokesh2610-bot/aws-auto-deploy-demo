@@ -277,23 +277,11 @@ function showPage(kind){
   closeMenu();
 }
 
+/* Opens the app in a NEW browser tab (instead of inside this page) */
 function openApp(port){
   const a = APPS.find(x=>x.port == port);
   if(!a) return;
-
-  current = a;
-  document.body.classList.add("inapp");
-  $("view").style.display = "none";
-  $("frame").style.display = "block";
-  $("title").textContent = a.name;
-  $("reload").style.display = $("newtab").style.display = "";
-  $("fr").src = url(a);
-  $("hintLink").href = url(a);
-  $("hint").style.display = "none";
-
-  clearTimeout(timer);
-  timer = setTimeout(()=>$("hint").style.display="block",7000);
-  mark(a.port);
+  window.open(url(a), "_blank", "noopener");
   closeMenu();
 }
 
